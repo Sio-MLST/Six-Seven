@@ -65,6 +65,6 @@ The refutation uses Yin-Kai Yu, *The base-b irrationality exponent of π is one*
 
 ## Contribute
 
-Fork, work in `SixSeven/Ladder.lean`, and open a pull request or an issue, even for a partial result. A solution is a Lean file that builds, with `#print axioms` showing only `propext`, `Classical.choice`, `Quot.sound`. CI checks this. Merged results are credited in the ladder tables above.
+Made progress on any rung, or solved one? [Open an issue](https://github.com/Sio-MLST/Six-Seven/issues) or a pull request and tell us. We'll look at it and update the ladder.
 
-Using Claude Code? Open the repo in it: [`CLAUDE.md`](CLAUDE.md) tells it the rules.
+Using Claude Code? [`CLAUDE.md`](CLAUDE.md) has the setup.
