@@ -41,9 +41,11 @@ Normal implies disjunctive, but not the other way around: you can have every str
 
 Each conjecture about "poor" digit statistics falls to some step on the way up: a third digit occurs infinitely often, then every digit, then every word of length ℓ, then disjunctive, then normal. Nobody knows even the first step for π.
 
-### Why hex
+### Why hex, and does the base matter?
 
-Because of the BBP formula: it computes the n-th hex digit of π directly, without the digits before it. Hex is where we have the most handle on π's digits. The audio covers it.
+Hex is not what makes the problem hard. The audio can give that impression, but it is the other way round. Hex was picked because π has a special formula there (BBP) that computes the n-th hex digit directly, so it is the base where we know the most about π's digits, and where we hoped for the most help. The refutation did not use it.
+
+The approximation argument does not care about the base, so the original conjecture is false in base 10 as well, and in every base from 8 up (so that 6 and 7 are digits). That is also proved in Lean: [`not_sixSeven_decimal`](SixSeven/Decimal.lean). The squares goalpost should behave the same way, but the two bases are logically independent statements, so a proof for one has to be checked for the other.
 
 ### Road ahead and other paths
 

@@ -1,0 +1,92 @@
+import SixSeven.Refutation
+
+/-!
+The original six-seven conjecture in any base `b ≥ 8` (so that 6 and 7 are digits), in particular
+base 10.  The proof is the one in `Refutation.lean` with the base as a parameter.
+-/
+
+open Filter
+
+namespace SixSeven
+
+/-- The n-th base-`b` digit of pi after the point (position 1 is the first digit). -/
+noncomputable def baseDigit (b n : ℕ) : ℕ := (⌊(b : ℝ) ^ n * Real.pi⌋₊) % b
+
+/-- The original conjecture in base `b`. -/
+def SixSevenTailBase (b : ℕ) : Prop :=
+  ∃ N : ℕ, ∀ k j : ℕ,
+    (j < k + 1 → baseDigit b (N + sixStart k + j + 1) = 6) ∧
+    (j < 2 ^ k → baseDigit b (N + sevenStart k + j + 1) = 7)
+
+lemma base_eq_frac (b : ℕ) (hb : 2 ≤ b) (n : ℕ) :
+    (baseDigit b (n + 1) : ℤ) = PiPower.fractionalDigit Real.pi b n := by
+  have hb' : (1 : ℝ) < b := by exact_mod_cast hb
+  have hb2 := PiPower.fractionalDigit_bounds Real.pi hb n
+  unfold PiPower.fractionalDigit at hb2 ⊢
+  have hpos : (0:ℝ) ≤ (b:ℝ) ^ (n + 1) * Real.pi := by positivity
+  have hcast : ((⌊(b:ℝ) ^ (n + 1) * Real.pi⌋₊ : ℕ) : ℤ) = ⌊(b:ℝ) ^ (n + 1) * Real.pi⌋ :=
+    Int.natCast_floor_eq_floor hpos
+  unfold baseDigit
+  push_cast [Int.natCast_mod]
+  rw [hcast]
+  generalize ⌊(b:ℝ) ^ (n + 1) * Real.pi⌋ = F at *
+  generalize ⌊(b:ℝ) ^ n * Real.pi⌋ = G at *
+  have key : (F - (b:ℤ) * G) + (b:ℤ) * G = F := by ring
+  conv_lhs => rw [← key]
+  rw [Int.add_mul_emod_self_left, Int.emod_eq_of_lt hb2.1 hb2.2]
+
+theorem not_sixSevenBase (b : ℕ) (hb : 2 ≤ b) : ¬ SixSevenTailBase b := by
+  rintro ⟨N, h⟩
+  have hev := PiPower.pi_no_constant_digit_block b hb (ε := (1 / 2 : ℝ)) (by norm_num)
+  rw [eventually_atTop] at hev
+  obtain ⟨n0, hn0⟩ := hev
+  set k : ℕ := max (max 10 (N + 2)) n0 with hkdef
+  have hk10 : 10 ≤ k := le_trans (le_max_left _ _) (le_max_left _ _)
+  have hkN : N + 2 ≤ k := le_trans (le_max_right _ _) (le_max_left _ _)
+  have hclosed := sixStart_closed k
+  have hcube := cube_le_two_pow k hk10
+  have hlt : k < 2 ^ k := Nat.lt_two_pow_self
+  set n : ℕ := N + sevenStart k with hn
+  have hsev : sevenStart k = sixStart k + (k + 1) := rfl
+  have hn_ge : n0 ≤ n := by
+    have : k ≤ sixStart k := by
+      have h2 : 2 ^ (k + 1) = 2 * 2 ^ k := by ring
+      nlinarith [hclosed, hlt, h2]
+    have hkn0 : n0 ≤ k := le_max_right _ _
+    omega
+  have hn_le : n ≤ 2 ^ (k + 1) := by
+    have h2 : 2 ^ (k + 1) = 2 * 2 ^ k := by ring
+    have hk3 : k * k * k ≤ 2 ^ k := by simpa [pow_succ, mul_assoc] using hcube
+    have hkk : k * (k + 1) + 2 * N + 4 * k ≤ 2 * (k * k * k) := by
+      nlinarith [hkN, hk10]
+    rw [hn, hsev]
+    nlinarith [hclosed, h2, hk3, hkk]
+  have h7 : ∀ j, j < 2 ^ k → PiPower.fractionalDigit Real.pi b (n + j) = 7 := by
+    intro j hj
+    have h1 := (h k j).2 hj
+    have e := base_eq_frac b hb (N + sevenStart k + j)
+    rw [h1] at e
+    exact_mod_cast e.symm
+  apply hn0 n hn_ge
+  intro j hj
+  have hj' : j + n < ⌊(1 + (1 / 2 : ℝ)) * (n : ℝ)⌋₊ := by omega
+  have hreal : ((j + n : ℕ) : ℝ) < (1 + 1 / 2) * (n : ℝ) :=
+    lt_of_lt_of_le (by exact_mod_cast hj')
+      (Nat.floor_le (by positivity))
+  have h2j : 2 * j < n := by
+    have : (2 * (j : ℝ)) < n := by push_cast at hreal; linarith
+    exact_mod_cast this
+  have hjk : j < 2 ^ k := by
+    have h2 : 2 ^ (k + 1) = 2 * 2 ^ k := by ring
+    omega
+  have h0 : 0 < 2 ^ k := by positivity
+  rw [h7 j hjk]
+  have := h7 0 h0
+  simpa using this.symm
+
+/-- The original conjecture is false in base 10. -/
+theorem not_sixSeven_decimal : ¬ SixSevenTailBase 10 := not_sixSevenBase 10 (by norm_num)
+
+end SixSeven
+
+#print axioms SixSeven.not_sixSeven_decimal

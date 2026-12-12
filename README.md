@@ -2,7 +2,7 @@
 
 **An open problem about the digits of π, set up so you can attack it in Lean.**
 
-We conjectured that, after a finite prefix, the hex digits of π read `6, 7, 66, 77, 666, 7777, …`. It was a joke, and it is now [disproved in Lean](SixSeven/Refutation.lean). So we moved the goalpost. The current one:
+We conjectured that, after a finite prefix, the hex digits of π read `6, 7, 66, 77, 666, 7777, …`. It was a joke, and it is now [disproved in Lean](SixSeven/Refutation.lean), in hex and in decimal. So we moved the goalpost. The current one:
 
 > After some finite prefix, the n-th hex digit of π is **6 if n is a perfect square, and 7 otherwise.**
 >
