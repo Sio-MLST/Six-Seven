@@ -4,8 +4,6 @@ Newest first.
 
 ## Update 1 (12 Dec 2026): the first goalpost fell
 
-The [audio overview](How_a_Meme_Weaponized_Pi_s_Digits.mp3) of this project was made before this update. It describes the original conjecture as something nobody can disprove. That is no longer true.
-
 ### What happened
 
 The original conjecture said that after some point, the hex digits of π read 6, 7, 66, 77, 666, 7777, and so on, with each block of sixes one longer and each block of sevens twice as long. It looked untouchable: the usual tools for bounding how well π can be approximated by fractions are too weak to see it.
@@ -43,7 +41,7 @@ Each conjecture about "poor" digit statistics falls to some step on the way up: 
 
 ### Why hex, and does the base matter?
 
-Hex is not what makes the problem hard. The audio can give that impression, but it is the other way round. Hex was picked because π has a special formula there (BBP) that computes the n-th hex digit directly, so it is the base where we know the most about π's digits, and where we hoped for the most help. The refutation did not use it.
+Hex does not make the problem harder. Hex was picked because π has a special formula there (BBP) that computes the n-th hex digit directly, so it is the base where we know the most about π's digits, and where we hoped for the most help. The refutation did not use it.
 
 The approximation argument does not care about the base, so the original conjecture is false in base 10 as well, and in every base from 8 up (so that 6 and 7 are digits). That is also proved in Lean: [`not_sixSeven_decimal`](SixSeven/Decimal.lean). The squares goalpost should behave the same way, but the two bases are logically independent statements, so a proof for one has to be checked for the other.
 
