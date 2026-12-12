@@ -10,6 +10,8 @@ We conjectured that, after a finite prefix, the hex digits of π read `6, 7, 66,
 
 Nobody knows how to refute it. That is the problem: [`rungA_squares`](SixSeven/Ladder.lean).
 
+Latest news: [UPDATES.md](UPDATES.md).
+
 ## Why it is hard, but not hopeless
 
 A proven theorem (Yu, 2026) says |π − p/bⁿ| > b^{−nν} for every ν > 1 and all large n. That forbids a run of one digit of length εn at position n, which is what killed the original. The squares conjecture has runs of length about 2√n, which is far below εn, so the theorem says nothing.
