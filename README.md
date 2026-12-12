@@ -8,7 +8,7 @@ We conjectured that, after a finite prefix, the hex digits of π read `6, 7, 66,
 >
 > `6 77 6 7777 6 777777 6 …`
 
-Nobody knows how to refute it. That is the problem: [`rungA_squares`](SixSeven/Ladder.lean).
+That is the problem: [`rungA_squares`](SixSeven/Ladder.lean).
 
 Latest news: [UPDATES.md](UPDATES.md).
 
@@ -59,11 +59,13 @@ All of these are open for π. Even for algebraic irrationals, "only two digits" 
 lake update && lake exe cache get && lake build
 ```
 
-A clean build prints `SixSeven.not_sixSeven depends on axioms: [propext, Classical.choice, Quot.sound]` and warns `sorry` only on the ladder rungs. The first build compiles Yu's library and takes a while. Pinned dependencies and what to trust: [DEPENDENCIES.md](DEPENDENCIES.md).
+The first build compiles Yu's library and takes a while. A clean build prints `SixSeven.not_sixSeven depends on axioms: [propext, Classical.choice, Quot.sound]` and warns `sorry` only on the ladder rungs.
+
+The refutation uses Yu's Lean formalization, pinned in `lakefile.lean`: [`YinkaiYu/pi-base-b-irrationality-exponent`](https://github.com/YinkaiYu/pi-base-b-irrationality-exponent), which includes OpenAI's interpolation theorem and pulls in Mathlib. Neither paper is refereed yet; the Lean build, which checks their proofs too, is the check. The proof is ineffective: no explicit bound on where the contradiction happens.
 
 ## Background
 
-The refutation uses Yin-Kai Yu, *The base-b irrationality exponent of π is one* ([arXiv:2612.06532](https://arxiv.org/abs/2612.06532)), which builds on OpenAI's interpolation theorem for μ(π) = 2. Both are not yet refereed; the Lean code is the check. [`docs/background.md`](docs/background.md) is a one-page summary of the mathematics.
+[BACKGROUND.md](BACKGROUND.md) explains the mathematics on one page: why digit runs are rational approximations, what is known about π, the digit-statistics ladder, and references.
 
 ## Contribute
 

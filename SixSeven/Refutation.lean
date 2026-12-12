@@ -5,7 +5,7 @@ import SixSeven.Defs
 # `¬ SixSevenConjecture`
 
 Proof that the original six-seven tail does not occur in the hexadecimal expansion of pi.
-It uses `PiPower.pi_no_constant_digit_block` from Yu's formalization (see DEPENDENCIES.md):
+It uses `PiPower.pi_no_constant_digit_block` from Yu's formalization (pinned in lakefile.lean):
 for every `ε > 0`, the base-16 digits from position `n` to `⌊(1+ε)n⌋` cannot all be equal,
 for large `n`.  The conjecture has a constant block of `2^k` sevens starting at `n ≤ 2^(k+1)`.
 -/
