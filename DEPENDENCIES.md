@@ -15,7 +15,7 @@
 ## What to trust
 
 - The Lean build is the check. `lake build` should print `SixSeven.not_sixSeven depends on axioms: [propext, Classical.choice, Quot.sound]`.
-- Yu's paper and the OpenAI preprint are unrefereed and AI-assisted. If either formalization is flawed, `not_sixSeven` falls with it.
+- Yu's paper and the OpenAI preprint are not yet refereed. If either formalization is flawed, `not_sixSeven` falls with it.
 - The proof is ineffective: it gives "for large n", no explicit bound.
 
 To check it yourself: `grep -rnE "\bsorry\b|^\s*axiom\b|native_decide" .lake/packages/piPower/lean` (empty at the pinned commit), and `#print axioms PiPower.pi_no_constant_digit_block`.

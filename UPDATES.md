@@ -18,7 +18,7 @@ Why that matters: if π's digits ever repeat one digit for a stretch as long as 
 
 The general tools bound approximation by *any* denominator, and are far weaker. The new result is special to denominators that are powers of the base. That is what makes it a breakthrough for this problem.
 
-Caveats, plainly: both results are unrefereed and AI-assisted, the Lean code is the check, and the argument gives no explicit bound on where the contradiction happens. [DEPENDENCIES.md](DEPENDENCIES.md) has the details.
+Caveats, plainly: both results are new and not yet refereed (the Lean code, which includes their proofs, is the check), and the argument gives no explicit bound on where the contradiction happens. [DEPENDENCIES.md](DEPENDENCIES.md) has the details.
 
 ### The goalpost moves
 

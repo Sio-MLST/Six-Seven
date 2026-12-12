@@ -63,7 +63,7 @@ A clean build prints `SixSeven.not_sixSeven depends on axioms: [propext, Classic
 
 ## Background
 
-The refutation uses Yin-Kai Yu, *The base-b irrationality exponent of π is one* ([arXiv:2612.06532](https://arxiv.org/abs/2612.06532)), which builds on OpenAI's interpolation theorem for μ(π) = 2. Both are unrefereed and AI-assisted; the Lean code is the check. [`docs/background.md`](docs/background.md) is a one-page summary of the mathematics.
+The refutation uses Yin-Kai Yu, *The base-b irrationality exponent of π is one* ([arXiv:2612.06532](https://arxiv.org/abs/2612.06532)), which builds on OpenAI's interpolation theorem for μ(π) = 2. Both are not yet refereed; the Lean code is the check. [`docs/background.md`](docs/background.md) is a one-page summary of the mathematics.
 
 ## Contribute
 
