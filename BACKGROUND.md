@@ -21,7 +21,7 @@ In every open rung of Ladder 1 the runs have length L(n) with L(n)/n → 0, so t
 
 ## What Ladder 2 needs
 
-A tail that mixes two digits without long runs gives no good approximations, so Ladder 1's methods cannot see it. The numbers whose digits eventually use only two values form a set of Hausdorff dimension log 2 / log b, which has measure zero, but π could still be one of them as far as anyone has proved. The rungs, in increasing strength:
+A tail that mixes two digits without long runs gives no good approximations, so Ladder 1's methods, as they stand, say nothing about it. A method that does is the thing to find. The numbers whose digits eventually use only two values form a set of Hausdorff dimension log 2 / log b, which has measure zero, but π could still be one of them as far as anyone has proved. The rungs, in increasing strength:
 
 1. At least three digits occur infinitely often.
 2. Every digit occurs infinitely often.

@@ -39,7 +39,7 @@ From the cubes down, the runs are a vanishing fraction of the position, so Yu's 
 | some digit has the wrong frequency | π is simply normal | `simply_normal_dec`, `simply_normal_hex` |
 | some word has the wrong frequency | π is normal | `normal_dec`, `normal_hex` |
 
-All of Ladder 2 is a long-standing open problem.
+Ladder 2 is open: no proof or refutation of any rung is known to us. That describes the literature we know, not how hard a rung is. The first joke was also open until someone attacked it.
 
 The ladders are our guess at the way up, not a map. If you see a better stepping stone, propose it.
 
