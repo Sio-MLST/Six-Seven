@@ -63,4 +63,8 @@ A clean build prints `SixSeven.not_sixSeven depends on axioms: [propext, Classic
 
 The refutation uses Yin-Kai Yu, *The base-b irrationality exponent of π is one* ([arXiv:2612.06532](https://arxiv.org/abs/2612.06532)), which builds on OpenAI's interpolation theorem for μ(π) = 2. Both are unrefereed and AI-assisted; the Lean code is the check. [`docs/background.md`](docs/background.md) is a one-page summary of the mathematics.
 
-A solution is a Lean file that builds and whose `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. Partial results (reductions, lemmas, effective constants) are welcome.
+## Contribute
+
+Fork, work in `SixSeven/Ladder.lean`, and open a pull request or an issue, even for a partial result. A solution is a Lean file that builds, with `#print axioms` showing only `propext`, `Classical.choice`, `Quot.sound`. CI checks this. Merged results are credited in the ladder tables above.
+
+Using Claude Code? Open the repo in it: [`CLAUDE.md`](CLAUDE.md) tells it the rules.
