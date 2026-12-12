@@ -1,52 +1,45 @@
 # Background
 
-What you need to know to work on the ladder, in one page.
+## Digit runs are approximations
 
-## Digits are approximations
-
-Suppose the hex digits of π at positions n+1 to n+L are all the same digit d. Truncating at n and repeating d gives a rational with denominator about 16ⁿ·15, within 16^(−(n+L)) of π. So a long run is an unusually good rational approximation, with exponent about 1 + L/n.
-
-Every rung on the sparse-exception axis is a statement about how large L/n can get. The other rungs are about which digits or words appear at all.
+Write π in base b. If the digits at positions n+1 to n+L are all equal to d, cut π off after position n and repeat d forever. The result is a fraction with denominator (b−1)·bⁿ, within b^(−(n+L)) of π. So a run of length L at position n is a rational approximation of exponent about 1 + L/n.
 
 ## What is known about approximating π
 
 | Result | Says |
 |---|---|
-| Dirichlet | exponent 2 is attained infinitely often, for any irrational |
-| Roth, Ridout | for algebraic irrationals, exponent 2 is the limit; with denominators built from fixed primes, exponent 1 |
-| Zeilberger–Zudilin (2020) | for π, general exponent ≤ 7.1032 |
-| OpenAI (2026, unrefereed) | general exponent = 2 |
-| Yu (2026, unrefereed, Lean) | with denominators bⁿ, exponent = 1 |
+| Dirichlet | any irrational has infinitely many approximations of exponent 2 |
+| Zeilberger–Zudilin (2020) | π has only finitely many of any exponent above 7.1033 |
+| OpenAI (2026, not yet refereed) | π has only finitely many of any exponent above 2 |
+| Yu (2026, not yet refereed) | with denominators bⁿ, π has only finitely many of any exponent above 1 |
 
-Yu's last line disproves the original conjecture. It says |π − p/bⁿ| > b^(−nν) for every ν > 1 and all large n, so no constant digit run can have length εn at position n. It is ineffective: there is no explicit "large n".
+Yu's result: for every ν > 1, |π − p/bⁿ| > b^(−nν) for all large n. As a consequence, for every ε > 0, far enough out no run of one digit has length εn at position n. This refutes the first joke, whose runs of sevens have length about n/2. The result is ineffective: it gives no explicit "far enough".
 
-## Why the new theorem does not reach the squares
+## What Ladder 1 needs
 
-Runs of length about 2√n have L/n → 0. They give exponent 1 + o(1), which Yu's bound with a fixed ν > 1 says nothing about. Killing it needs a quantitative version, roughly |π − p/16ⁿ| > 16^(−n−c√n) for some c < 2. Each lower rung needs a stronger error term still.
+In every open rung of Ladder 1 the runs have length L(n) with L(n)/n → 0, so they give exponent 1 + o(1), which Yu's theorem does not exclude. Refuting a rung needs, roughly, that for all large n no fraction with denominator (b−1)·bⁿ lies within b^(−n−L(n)) of π: L(n) about 3n^(2/3) for the cubes, 2n^(1/2) for the squares. Sparser exceptions need a weaker bound.
 
-## Why the digit-statistics rungs are different
+## What Ladder 2 needs
 
-A generic tail over a small alphabet has no long runs, so approximation exponents do not see it. The set of tails using only two digits has Hausdorff dimension 1/4. Ruling these out means proving that π is digit-rich:
+A tail that mixes two digits without long runs gives no good approximations, so Ladder 1's methods cannot see it. The numbers whose digits eventually use only two values form a set of Hausdorff dimension log 2 / log b, which has measure zero, but π could still be one of them as far as anyone has proved. The rungs, in increasing strength:
 
-1. At least 3 digits occur infinitely often.
+1. At least three digits occur infinitely often.
 2. Every digit occurs infinitely often.
-3. Every word occurs (disjunctive).
-4. Every word has frequency 16^(−ℓ) (normal).
+3. Every finite word occurs: π is disjunctive.
+4. Every digit has frequency 1/b: π is simply normal.
+5. Every word of length ℓ has frequency b^(−ℓ), for every ℓ: π is normal.
 
-Disjunctive only asks that every word appears somewhere; normal asks that each appears with the frequency of random digits. Normal implies disjunctive, not conversely: every word can appear while one digit takes half the positions.
+Normal implies disjunctive, not conversely: every word can occur while one digit takes half of all positions. Rung 1 is open even for algebraic irrationals such as √2, where it is a question of Mahler. Normality of π in base 2, and so in base 16, would follow from Bailey and Crandall's Hypothesis A on BBP-type constants, which is also open.
 
-Item 1 is open for π, and for algebraic irrationals it is Mahler's problem. Normality of π would follow from Bailey–Crandall's Hypothesis A on BBP-type numbers, which is open.
+## Why hex is offered
 
-## BBP, briefly
-
-π = Σ 16^(−k) (4/(8k+1) − 2/(8k+4) − 1/(8k+5) − 1/(8k+6)).
-
-This gives the n-th hex digit without the earlier ones, so hex is where we know most about π's digits. The refutation does not use it, and the original conjecture is false in every base (`SixSeven/Decimal.lean`). Writing the digits as an orbit of x ↦ 16x + (small rational) mod 1 gives a clean dynamical picture. We do not know how to extract a contradiction from it, but it is a candidate route to the digit rungs.
+The BBP formula, π = Σₖ 16^(−k) (4/(8k+1) − 2/(8k+4) − 1/(8k+5) − 1/(8k+6)), computes the n-th hex digit of π without the earlier ones. It describes the hex digits as the orbit of a simple map, x ↦ 16x + (small rational) mod 1, which is a possible route to Ladder 2. No such formula is known in base 10. Ladder 1 and the first joke do not depend on the base.
 
 ## References
 
 - Yin-Kai Yu, *The base-b irrationality exponent of π is one*, arXiv:2612.06532.
 - OpenAI, *The irrationality exponent of π is 2*, preprint, 24 Sep 2026 (Yu cites `openai/math` revision `3344da59991ed94f9ba711217b29c1d760badfa6`).
-- Zeilberger–Zudilin, arXiv:1912.06345.
-- Bailey–Crandall, *On the random character of fundamental constant expansions*, Experiment. Math. 10 (2001). Lagarias, arXiv:math/0101055.
-- Adamczewski–Bugeaud, *On the complexity of algebraic numbers I*, Ann. of Math. 165 (2007).
+- D. Zeilberger and W. Zudilin, *The irrationality measure of π is at most 7.103205334137…*, arXiv:1912.06345.
+- D. H. Bailey and R. E. Crandall, *On the random character of fundamental constant expansions*, Experiment. Math. 10 (2001).
+- J. C. Lagarias, *On the normality of arithmetical constants*, arXiv:math/0101055.
+- B. Adamczewski and Y. Bugeaud, *On the complexity of algebraic numbers I*, Ann. of Math. 165 (2007).

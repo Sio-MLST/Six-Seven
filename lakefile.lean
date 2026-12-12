@@ -10,4 +10,4 @@ require piPower from git
 
 @[default_target]
 lean_lib SixSeven where
-  roots := #[`SixSeven.Defs, `SixSeven.Refutation, `SixSeven.Decimal, `SixSeven.Ladder]
+  roots := #[`SixSeven.Defs, `SixSeven.Refutation, `SixSeven.Ladder]

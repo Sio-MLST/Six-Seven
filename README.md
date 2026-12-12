@@ -1,57 +1,53 @@
 # Six-Seven
 
-**An open problem about the digits of π, set up so you can attack it in Lean.**
+**Joke conjectures about the digits of π, posed in Lean, as stepping stones toward normality.**
 
-We conjectured that, after a finite prefix, the hex digits of π read `6, 7, 66, 77, 666, 7777, …`. It was a joke, and it is now [disproved in Lean](SixSeven/Refutation.lean), in hex and in decimal. So we moved the goalpost. The current one:
+The first joke: after some finite prefix, the digits of π read
 
-> After some finite prefix, the n-th hex digit of π is **6 if n is a perfect square, and 7 otherwise.**
->
-> `6 77 6 7777 6 777777 6 …`
+`6 7 66 77 666 7777 6666 77777777 …`
 
-That is the problem: [`rungA_squares`](SixSeven/Ladder.lean).
+with one more six each time and twice as many sevens. It is [refuted in Lean](SixSeven/Refutation.lean), in decimal, in hex and in every other base. The ladders below are the next jokes. Latest news: [UPDATES.md](UPDATES.md).
 
-Latest news: [UPDATES.md](UPDATES.md).
+## How the first joke fell
 
-## Why it is hard, but not hopeless
+A long run of one digit makes a number very close to a fraction: the one you get by cutting the number off and repeating that digit forever. Yin-Kai Yu, building on OpenAI's work on π, proved that π is never unusually close to fractions of that kind. As a consequence, far enough out, no run of one digit can be even a fixed small fraction as long as all the digits before it. In the joke, each run of sevens is about half as long as everything before it.
 
-A proven theorem (Yu, 2026) says |π − p/bⁿ| > b^{−nν} for every ν > 1 and all large n. That forbids a run of one digit of length εn at position n, which is what killed the original. The squares conjecture has runs of length about 2√n, which is far below εn, so the theorem says nothing.
+## The ladders
 
-Roughly, you would need a quantitative version: |π − p/16ⁿ| > 16^{−n−c√n} for all large n and some c < 2. That strengthens one known theorem. It does not need normality of π.
+Every statement is posed in decimal and in hex, in [`SixSeven/Ladder.lean`](SixSeven/Ladder.lean). The two bases are separate conjectures, and refuting either counts. Use whichever you like: hex has the BBP formula, decimal has nothing to translate.
+
+**Ladder 1: all sevens, with a six at each position in a set.** Positions are counted from the end of the prefix.
+
+| Sixes at | Run of sevens near position n | Lean | Status |
+|---|---|---|---|
+| the first joke | about n/2 | `not_sixSeven`, `not_sixSeven_decimal` | refuted |
+| perfect cubes | about 3n^(2/3) | `cubes_dec`, `cubes_hex` | next frontier |
+| perfect squares | about 2n^(1/2) | `squares_dec`, `squares_hex` | open |
+| ⌊m^(3/2)⌋ | about n^(1/3) | `three_halves_dec`, `three_halves_hex` | open |
+| about every log n positions | about log n | `log_gaps_dec`, `log_gaps_hex` | open |
+| a fixed period | bounded | | refuted (π is irrational) |
+
+From the cubes down, the runs are a vanishing fraction of the position, so Yu's theorem as it stands does not apply. Each rung needs a sharper version of it, and each rung down needs a sharper one than the last. Fourth powers and higher have longer runs, so they need a weaker bound than the cubes.
+
+**Ladder 2: which digits and words occur.** These avoid long runs, so Yu's theorem says nothing about them.
+
+| Joke | Refuting it means proving | Lean |
+|---|---|---|
+| eventually only two digits occur | a third digit occurs infinitely often | `three_digits_dec`, `three_digits_hex` |
+| some digit eventually stops | every digit occurs infinitely often | `every_digit_dec`, `every_digit_hex` |
+| some finite word never occurs | π is disjunctive | `disjunctive_dec`, `disjunctive_hex` |
+| some digit has the wrong frequency | π is simply normal | `simply_normal_dec`, `simply_normal_hex` |
+| some word has the wrong frequency | π is normal | `normal_dec`, `normal_hex` |
+
+All of Ladder 2 is a long-standing open problem.
+
+The ladders are our guess at the way up, not a map. If you see a better stepping stone, propose it.
 
 ## Where to start
 
-1. **Easy, in Lean:** show that if the exception set has gaps ≥ εn infinitely often, then `¬ SparseTail E`. This generalizes our proof, and the key lemma is already in Yu's library.
-2. **Medium:** make Yu's theorem effective, with explicit n₀ or an explicit rate ε(n). Even a weak rate gives a new rung.
-3. **Literature:** is π separated from numbers like Σ16^{−m²} (a theta value at a rational point) by any known transcendence result?
-4. **Anything else on the ladder below.**
-
-## The ladder
-
-When a rung is killed, we say which theorem killed it and move to the next. Statements: [`SixSeven/Ladder.lean`](SixSeven/Ladder.lean).
-
-**Sparse exceptions** ("all 7s, except 6s at positions E"). Denser exceptions are harder to kill.
-
-| Sixes at | Gap near n | Status |
-|---|---|---|
-| doubling run lengths (the original) | ~ n | **dead** |
-| gaps ~ n / log n | n / log n | open |
-| cubes | n^{2/3} | open |
-| **squares** | n^{1/2} | **current goalpost** |
-| ⌊m^{3/2}⌋ | n^{1/3} | open |
-| gaps ~ log n | log n | open |
-| fixed period | bounded | dead (π is irrational) |
-
-**Poor digit statistics.** Each conjecture is killed by the theorem on its right.
-
-| Conjecture | Killed by |
-|---|---|
-| only 2 hex digits occur infinitely often | a third digit occurs infinitely often |
-| some digit occurs only finitely often | every digit occurs infinitely often |
-| some word of length ℓ occurs only finitely often | every word of length ℓ occurs |
-| some finite word never occurs | π is disjunctive |
-| a digit or word has the wrong frequency | normality (order ℓ, or all ℓ) |
-
-All of these are open for π. Even for algebraic irrationals, "only two digits" is Mahler's open problem.
+1. **Lean, easy:** generalize the refutation. If the gaps between sixes are at least εn infinitely often, the tail is impossible. The key lemma is in Yu's library.
+2. **Effective version:** an explicit rate in Yu's theorem, even a weak one, attacks Ladder 1.
+3. **Literature:** the squares joke makes π a rational combination of Σ b^(−m²), a theta value at a rational point. Does any known transcendence result separate the two?
 
 ## Build
 
@@ -59,18 +55,14 @@ All of these are open for π. Even for algebraic irrationals, "only two digits" 
 lake update && lake exe cache get && lake build
 ```
 
-The first build compiles Yu's library and takes a while. A clean build prints `SixSeven.not_sixSeven depends on axioms: [propext, Classical.choice, Quot.sound]` and warns `sorry` only on the ladder rungs.
+The first build compiles Yu's library and takes a while. A clean build prints the axioms of `not_sixSeven` and `not_sixSeven_decimal` as `[propext, Classical.choice, Quot.sound]`, and warns `sorry` only on the ladder statements.
 
-The refutation uses Yu's Lean formalization, pinned in `lakefile.lean`: [`YinkaiYu/pi-base-b-irrationality-exponent`](https://github.com/YinkaiYu/pi-base-b-irrationality-exponent), which includes OpenAI's interpolation theorem and pulls in Mathlib. Neither paper is refereed yet; the Lean build, which checks their proofs too, is the check. The proof is ineffective: no explicit bound on where the contradiction happens.
+The proof uses Yu's Lean formalization, pinned in `lakefile.lean`: [`YinkaiYu/pi-base-b-irrationality-exponent`](https://github.com/YinkaiYu/pi-base-b-irrationality-exponent), which includes OpenAI's theorem and Mathlib. Neither paper is refereed yet; the build checks their proofs too. The refutation is ineffective: it does not say where the joke breaks.
 
-## Background
-
-[BACKGROUND.md](BACKGROUND.md) explains the mathematics on one page: why digit runs are rational approximations, what is known about π, the digit-statistics ladder, and references.
+[BACKGROUND.md](BACKGROUND.md) has the mathematics and references.
 
 ## Contribute
 
-The ladder is a guess, not a map. The real goal is a path toward normality of π, and the best stepping stones may be ones we haven't thought of. If you have a conjecture that is absurd-looking, plausibly refutable, and whose refutation would still move the needle, propose it, as an issue or pull request. We would rather hear a wrong conjecture than not hear anything.
-
-Made progress on any rung, or solved one? [Open an issue](https://github.com/Sio-MLST/Six-Seven/issues) or a pull request and tell us. We'll look at it and update the ladder.
+Refuted a rung, made partial progress, or have a better joke? [Open an issue](https://github.com/Sio-MLST/Six-Seven/issues) or a pull request. We'll look at it and update the ladders.
 
 Using Claude Code? [`CLAUDE.md`](CLAUDE.md) has the setup.
