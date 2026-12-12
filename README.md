@@ -65,6 +65,8 @@ The refutation uses Yin-Kai Yu, *The base-b irrationality exponent of π is one*
 
 ## Contribute
 
+The ladder is a guess, not a map. The real goal is a path toward normality of π, and the best stepping stones may be ones we haven't thought of. If you have a conjecture that is absurd-looking, plausibly refutable, and whose refutation would still move the needle, propose it, as an issue or pull request. We would rather hear a wrong conjecture than not hear anything.
+
 Made progress on any rung, or solved one? [Open an issue](https://github.com/Sio-MLST/Six-Seven/issues) or a pull request and tell us. We'll look at it and update the ladder.
 
 Using Claude Code? [`CLAUDE.md`](CLAUDE.md) has the setup.
