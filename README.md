@@ -26,6 +26,7 @@ Every statement is posed in decimal and in hex, in [`SixSeven/Ladder.lean`](SixS
 | ⌊m^(3/2)⌋ | about n^(1/3) | `three_halves_dec`, `three_halves_hex` | open |
 | about every log n positions | about log n | `log_gaps_dec`, `log_gaps_hex` | open |
 | a fixed period | bounded | | refuted (π is irrational) |
+| a Sturmian pattern (any rotation word) | bounded | `not_sturmianTail` in [`a7/A7.lean`](a7/A7.lean) | refuted (separate package, see [`a7/README.md`](a7/README.md)) |
 
 From the cubes down, the runs are a vanishing fraction of the position, so Yu's theorem as it stands does not apply. Each rung needs a sharper version of it, and each rung down needs a sharper one than the last. Fourth powers and higher have longer runs, so they need a weaker bound than the cubes.
 

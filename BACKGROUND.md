@@ -12,6 +12,7 @@ Write π in base b. If the digits at positions n+1 to n+L are all equal to d, cu
 | Zeilberger–Zudilin (2020) | π has only finitely many of any exponent above 7.1033 |
 | OpenAI (2026, not yet refereed) | π has only finitely many of any exponent above 2 |
 | Yu (2026, not yet refereed) | with denominators bⁿ, π has only finitely many of any exponent above 1 |
+| Yu, *Ridout's theorem for π* (2026, not yet refereed) | with prime parts of p and q weighted in, \|π − p/q\| > s_P(\|p\|)·s_D(q)/q^(2+ε); consequence: π has at least (2−δ)k distinct length-k factors for infinitely many k, in every base |
 
 Yu's result: for every ν > 1, |π − p/bⁿ| > b^(−nν) for all large n. As a consequence, for every ε > 0, far enough out no run of one digit has length εn at position n. This refutes the first joke, whose runs of sevens have length about n/2. The result is ineffective: it gives no explicit "far enough".
 
@@ -38,6 +39,7 @@ The BBP formula, π = Σₖ 16^(−k) (4/(8k+1) − 2/(8k+4) − 1/(8k+5) − 1/
 ## References
 
 - Yin-Kai Yu, *The base-b irrationality exponent of π is one*, arXiv:2612.06532.
+- Yin-Kai Yu, *Ridout's theorem for π*, arXiv:2612.11441.
 - OpenAI, *The irrationality exponent of π is 2*, preprint, 24 Sep 2026 (Yu cites `openai/math` revision `3344da59991ed94f9ba711217b29c1d760badfa6`).
 - D. Zeilberger and W. Zudilin, *The irrationality measure of π is at most 7.103205334137…*, arXiv:1912.06345.
 - D. H. Bailey and R. E. Crandall, *On the random character of fundamental constant expansions*, Experiment. Math. 10 (2001).
