@@ -258,9 +258,33 @@ lemma T_le (n : ℕ) : T n ≤ 1 / ((n : ℝ) + 1) := by
   have : 0 < 1 / ((n : ℝ) + 1) := by positivity
   nlinarith
 
+/-- The first hex digit of a non-negative real, one shift in: `⌊16x⌋ mod 16 = ⌊16 {x}⌋`. -/
+lemma floor_mul_sixteen_mod {x : ℝ} (hx : 0 ≤ x) :
+    ⌊16 * x⌋₊ % 16 = ⌊16 * Int.fract x⌋₊ := by
+  have hf0 : 0 ≤ Int.fract x := Int.fract_nonneg x
+  have hf1 : Int.fract x < 1 := Int.fract_lt_one x
+  have hfl : (⌊x⌋ : ℝ) = (⌊x⌋₊ : ℝ) := by
+    rw [← Int.natCast_floor_eq_floor hx]; simp
+  have hx' : 16 * x = 16 * Int.fract x + ((16 * ⌊x⌋₊ : ℕ) : ℝ) := by
+    have := Int.floor_add_fract x
+    push_cast
+    rw [← hfl]
+    linarith
+  rw [hx', Nat.floor_add_natCast (by positivity)]
+  have hlt : ⌊16 * Int.fract x⌋₊ < 16 := by
+    rw [Nat.floor_lt (by positivity)]; push_cast; linarith
+  omega
+
+/-- **Hex digit via BBP.** The `(n+1)`-st hexadecimal digit of π is `⌊16 {S n + T n}⌋`. -/
+theorem hexDigit_eq (n : ℕ) :
+    ⌊(16 : ℝ) ^ (n + 1) * π⌋₊ % 16 = ⌊16 * Int.fract (S n + T n)⌋₊ := by
+  have h : (16 : ℝ) ^ (n + 1) * π = 16 * ((16 : ℝ) ^ n * π) := by ring
+  rw [h, floor_mul_sixteen_mod (by positivity), pi_split]
+
 end ERH.BBP
 
 #print axioms ERH.BBP.hasSum_pi
 #print axioms ERH.BBP.pi_split
 #print axioms ERH.BBP.T_pos
 #print axioms ERH.BBP.T_le
+#print axioms ERH.BBP.hexDigit_eq
