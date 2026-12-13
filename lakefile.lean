@@ -11,3 +11,7 @@ require piPower from git
 @[default_target]
 lean_lib SixSeven where
   roots := #[`SixSeven.Defs, `SixSeven.Refutation, `SixSeven.Ladder]
+
+lean_lib ERH where
+  srcDir := "erh"
+  roots := #[`ERH.BBP, `ERH.Reduction]
