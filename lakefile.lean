@@ -14,4 +14,4 @@ lean_lib SixSeven where
 
 lean_lib ERH where
   srcDir := "erh"
-  roots := #[`ERH.BBP, `ERH.Reduction]
+  roots := #[`ERH.BBP, `ERH.Reduction, `ERH.Statement]
