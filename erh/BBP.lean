@@ -162,6 +162,105 @@ theorem hasSum_pi : HasSum term π := by
       rw [uIcc_of_le zero_le_one] at hx
       exact integrand_eq hx), integral_R] at this
 
+
+/-- The bracket in the `k`-th BBP term. -/
+noncomputable def c (k : ℕ) : ℝ :=
+  4 / (8 * k + 1) - 2 / (8 * k + 4) - 1 / (8 * k + 5) - 1 / (8 * k + 6)
+
+lemma term_eq (k : ℕ) : term k = (1 / 16 : ℝ) ^ k * c k := rfl
+
+lemma c_pos (k : ℕ) : 0 < c k := by
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  unfold c
+  have h1 : 2 / (8 * (k : ℝ) + 4) < 2 / (8 * k + 1) := by gcongr <;> linarith
+  have h2 : 1 / (8 * (k : ℝ) + 5) ≤ 1 / (8 * k + 1) := by gcongr <;> linarith
+  have h3 : 1 / (8 * (k : ℝ) + 6) ≤ 1 / (8 * k + 1) := by gcongr <;> linarith
+  have h4 : 4 / (8 * (k : ℝ) + 1) = 2 / (8 * k + 1) + 1 / (8 * k + 1) + 1 / (8 * k + 1) := by
+    ring
+  linarith
+
+lemma c_le (k : ℕ) : c k ≤ 4 / ((k : ℝ) + 1) := by
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  unfold c
+  have h1 : 0 < 2 / (8 * (k : ℝ) + 4) := by positivity
+  have h2 : 0 < 1 / (8 * (k : ℝ) + 5) := by positivity
+  have h3 : 0 < 1 / (8 * (k : ℝ) + 6) := by positivity
+  have h4 : 4 / (8 * (k : ℝ) + 1) ≤ 4 / ((k : ℝ) + 1) := by gcongr <;> linarith
+  linarith
+
+/-- The finite part of `16ⁿ π`: the BBP terms `k ≤ n`, scaled by `16ⁿ`. -/
+noncomputable def S (n : ℕ) : ℝ := ∑ k ∈ Finset.range (n + 1), (16 : ℝ) ^ (n - k) * c k
+
+/-- The tail of `16ⁿ π`: the BBP terms `k > n`, scaled by `16ⁿ`. -/
+noncomputable def T (n : ℕ) : ℝ := ∑' j : ℕ, (16 : ℝ) ^ n * term (j + (n + 1))
+
+lemma summable_scaled (n : ℕ) : Summable fun k => (16 : ℝ) ^ n * term k :=
+  (hasSum_pi.mul_left ((16 : ℝ) ^ n)).summable
+
+/-- `16ⁿ π = S n + T n`. -/
+theorem pi_split (n : ℕ) : (16 : ℝ) ^ n * π = S n + T n := by
+  have h := (hasSum_pi.mul_left ((16 : ℝ) ^ n)).tsum_eq
+  rw [← h, ← Summable.sum_add_tsum_nat_add (n + 1) (summable_scaled n)]
+  congr 1
+  unfold S
+  refine Finset.sum_congr rfl fun k hk => ?_
+  have hkn : k ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  rw [term_eq]
+  have : (16 : ℝ) ^ n = 16 ^ (n - k) * 16 ^ k := by rw [← pow_add, Nat.sub_add_cancel hkn]
+  rw [this]
+  have h16 : (16 : ℝ) ^ k * (1 / 16) ^ k = 1 := by rw [← mul_pow]; norm_num
+  calc (16 : ℝ) ^ (n - k) * 16 ^ k * ((1 / 16) ^ k * c k)
+      = 16 ^ (n - k) * (16 ^ k * (1 / 16) ^ k) * c k := by ring
+    _ = 16 ^ (n - k) * c k := by rw [h16]; ring
+
+lemma term_pos (k : ℕ) : 0 < term k := by
+  rw [term_eq]; exact mul_pos (by positivity) (c_pos k)
+
+lemma T_pos (n : ℕ) : 0 < T n := by
+  have hs : Summable fun j : ℕ => (16 : ℝ) ^ n * term (j + (n + 1)) :=
+    (summable_nat_add_iff (n + 1)).mpr (summable_scaled n)
+  exact hs.tsum_pos (fun j => (mul_pos (by positivity) (term_pos _)).le) 0
+    (mul_pos (by positivity) (term_pos _))
+
+lemma scaled_term_le (n j : ℕ) :
+    (16 : ℝ) ^ n * term (j + (n + 1)) ≤ (1 / 16 : ℝ) ^ (j + 1) * (4 / ((n : ℝ) + 1)) := by
+  rw [term_eq]
+  have hc : c (j + (n + 1)) ≤ 4 / ((n : ℝ) + 1) := by
+    refine (c_le _).trans ?_
+    have : (n : ℝ) + 1 ≤ ((j + (n + 1) : ℕ) : ℝ) + 1 := by
+      push_cast; linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]
+    exact div_le_div_of_nonneg_left (by norm_num) (by positivity) this
+  have e : (16 : ℝ) ^ n * (1 / 16) ^ (j + (n + 1)) = (1 / 16) ^ (j + 1) := by
+    have h : (16 : ℝ) ^ n * (1 / 16) ^ n = 1 := by rw [← mul_pow]; norm_num
+    calc (16 : ℝ) ^ n * (1 / 16) ^ (j + (n + 1)) = (16 ^ n * (1 / 16) ^ n) * (1 / 16) ^ (j + 1) := by
+          rw [show j + (n + 1) = n + (j + 1) by omega, pow_add]; ring
+      _ = (1 / 16) ^ (j + 1) := by rw [h, one_mul]
+  rw [← mul_assoc, e]
+  exact mul_le_mul_of_nonneg_left hc (by positivity)
+
+lemma T_le (n : ℕ) : T n ≤ 1 / ((n : ℝ) + 1) := by
+  have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+  have hs : Summable fun j : ℕ => (16 : ℝ) ^ n * term (j + (n + 1)) :=
+    (summable_nat_add_iff (n + 1)).mpr (summable_scaled n)
+  have h2 : HasSum (fun j : ℕ => (1 / 16 : ℝ) ^ (j + 1) * (4 / ((n : ℝ) + 1)))
+      ((1 / 16 * (1 - 1 / 16)⁻¹) * (4 / ((n : ℝ) + 1))) := by
+    have := ((hasSum_geometric_of_lt_one (r := (1 / 16 : ℝ)) (by norm_num) (by norm_num)).mul_left
+      (1 / 16 : ℝ)).mul_right (4 / ((n : ℝ) + 1))
+    have e : (fun j : ℕ => (1 / 16 : ℝ) ^ (j + 1) * (4 / ((n : ℝ) + 1))) =
+        fun i : ℕ => 1 / 16 * (1 / 16 : ℝ) ^ i * (4 / ((n : ℝ) + 1)) := by
+      funext j; ring
+    rw [e]; exact this
+  have h3 : T n ≤ (1 / 16 * (1 - 1 / 16)⁻¹) * (4 / ((n : ℝ) + 1)) :=
+    hs.tsum_le_tsum (scaled_term_le n) h2.summable |>.trans_eq h2.tsum_eq
+  have h4 : (1 / 16 * (1 - 1 / 16 : ℝ)⁻¹) * (4 / ((n : ℝ) + 1)) = (4 / 15) * (1 / ((n : ℝ) + 1)) := by
+    field_simp; norm_num
+  rw [h4] at h3
+  have : 0 < 1 / ((n : ℝ) + 1) := by positivity
+  nlinarith
+
 end ERH.BBP
 
 #print axioms ERH.BBP.hasSum_pi
+#print axioms ERH.BBP.pi_split
+#print axioms ERH.BBP.T_pos
+#print axioms ERH.BBP.T_le
