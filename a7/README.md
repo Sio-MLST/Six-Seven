@@ -19,14 +19,11 @@ theorem A7.not_sturmianTail (b : ℕ) (hb : 2 ≤ b) (α ρ : ℝ) : ¬ Sturmian
   so a coded tail has at most `N+k+1`.
 - Imported: `PiBlocks.pi_complexity_two` from Yu's Lean development of *Ridout's theorem for π*
   (arXiv:2612.11441, Theorem 1.3): for every `δ > 0`, π has more than `(2−δ)k` distinct length-`k`
-  factors for infinitely many `k`. That paper is unrefereed and largely AI-produced; its Lean
-  formalization is what this file trusts. Like the first joke's refutation, it is ineffective.
+  factors for infinitely many `k`. That paper is not yet refereed; this file relies on its Lean
+  formalization. Like the first joke's refutation, the result is ineffective.
 - Axioms: `[propext, Classical.choice, Quot.sound]`, no `sorry`.
 
-## Verified how
-
-Checked against `YinkaiYu/pi-ridout-theorem` at `cd15c3cb954bcfae74d765b29ef142d2dbb22352`
-(Lean 4.36.0, Mathlib `fc4f59e5`):
+## Checking it
 
 ```bash
 git clone https://github.com/YinkaiYu/pi-ridout-theorem && cd pi-ridout-theorem
@@ -34,6 +31,3 @@ git checkout cd15c3cb954bcfae74d765b29ef142d2dbb22352
 lake exe cache get && lake build BlocksPi DigitSemantics   # about 20,000 jobs
 lake env lean /path/to/A7.lean                              # prints the two axiom lines
 ```
-
-The `lakefile.lean` in this folder (a package requiring the library at that revision) was written
-for convenience and has not been built; the procedure above is the one that was run.

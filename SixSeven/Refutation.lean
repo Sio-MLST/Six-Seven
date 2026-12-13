@@ -4,7 +4,7 @@ import SixSeven.Defs
 /-!
 # The original joke is false, in every base
 
-Uses `PiPower.pi_no_constant_digit_block` from Yu's formalization (pinned in `lakefile.lean`):
+Uses `PiPower.pi_no_constant_digit_block` from Yu's formalization:
 for every `ε > 0` and base `b ≥ 2`, the digits from position `n` to `⌊(1+ε)n⌋` are not all equal,
 for large `n`. The joke has a constant block of `2^k` sevens starting at a position `n ≤ 2^(k+1)`.
 -/

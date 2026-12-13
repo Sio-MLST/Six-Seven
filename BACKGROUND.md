@@ -22,7 +22,7 @@ In every open rung of Ladder 1 the runs have length L(n) with L(n)/n → 0, so t
 
 ## What Ladder 2 needs
 
-A tail that mixes two digits without long runs gives no good approximations, so Ladder 1's methods, as they stand, say nothing about it. A method that does is the thing to find. The numbers whose digits eventually use only two values form a set of Hausdorff dimension log 2 / log b, which has measure zero, but π could still be one of them as far as anyone has proved. The rungs, in increasing strength:
+A tail that mixes two digits without long runs gives no good approximations, so Ladder 1's methods, as they stand, say nothing about it. The numbers whose digits eventually use only two values form a set of Hausdorff dimension log 2 / log b, which has measure zero, but π could still be one of them as far as anyone has proved. The rungs, in increasing strength:
 
 1. At least three digits occur infinitely often.
 2. Every digit occurs infinitely often.
@@ -44,7 +44,7 @@ OpenAI's release of 12 Dec 2026 includes a subspace theorem, proved in Lean, who
 
 - Yin-Kai Yu, *The base-b irrationality exponent of π is one*, arXiv:2612.06532.
 - Yin-Kai Yu, *Ridout's theorem for π*, arXiv:2612.11441.
-- OpenAI, `openai/math`, release of 12 Dec 2026 (family 382, Lean statement `CurvePeriodSubspace.lean`).
+- OpenAI, `openai/math`, release of 12 Dec 2026.
 - OpenAI, *The irrationality exponent of π is 2*, preprint, 24 Sep 2026 (Yu cites `openai/math` revision `3344da59991ed94f9ba711217b29c1d760badfa6`).
 - D. Zeilberger and W. Zudilin, *The irrationality measure of π is at most 7.103205334137…*, arXiv:1912.06345.
 - D. H. Bailey and R. E. Crandall, *On the random character of fundamental constant expansions*, Experiment. Math. 10 (2001).

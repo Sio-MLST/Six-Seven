@@ -4,7 +4,7 @@ Newest first.
 
 ## Update 2 (12 Dec 2026): Sturmian tails fall
 
-No tail of π's digits, in any base, is a coding of a Sturmian (more generally, rotation) word. [`a7/A7.lean`](a7/A7.lean) proves it in Lean: a rotation word has at most k+1 factors of length k, while Yu's *Ridout's theorem for π* ([arXiv:2612.11441](https://arxiv.org/abs/2612.11441), Theorem 1.3) gives π more than (2−δ)k factors infinitely often. Axioms: the standard three. It rests on Yu's Lean library, as the first refutation does, and is ineffective. Details and how it was checked: [`a7/README.md`](a7/README.md).
+No tail of π's digits, in any base, is a coding of a Sturmian (more generally, rotation) word. [`a7/A7.lean`](a7/A7.lean) proves it in Lean: a rotation word has at most k+1 factors of length k, while Yu's *Ridout's theorem for π* ([arXiv:2612.11441](https://arxiv.org/abs/2612.11441), Theorem 1.3) gives π more than (2−δ)k factors infinitely often. Axioms: the standard three. It rests on Yu's Lean library, as the first refutation does, and is ineffective. Details: [`a7/README.md`](a7/README.md).
 
 ## Update 1 (12 Dec 2026): the first joke fell
 

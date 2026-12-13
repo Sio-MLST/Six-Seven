@@ -26,7 +26,7 @@ Every statement is posed in decimal and in hex, in [`SixSeven/Ladder.lean`](SixS
 | ⌊m^(3/2)⌋ | about n^(1/3) | `three_halves_dec`, `three_halves_hex` | open |
 | about every log n positions | about log n | `log_gaps_dec`, `log_gaps_hex` | open |
 | a fixed period | bounded | | refuted (π is irrational) |
-| a Sturmian pattern (any rotation word) | bounded | `not_sturmianTail` in [`a7/A7.lean`](a7/A7.lean) | refuted (separate package, see [`a7/README.md`](a7/README.md)) |
+| a Sturmian pattern (any rotation word) | bounded | `not_sturmianTail` in [`a7/A7.lean`](a7/A7.lean) | refuted, see [`a7/`](a7/README.md) |
 
 From the cubes down, the runs are a vanishing fraction of the position, so Yu's theorem as it stands does not apply. Each rung needs a sharper version of it, and each rung down needs a sharper one than the last. Fourth powers and higher have longer runs, so they need a weaker bound than the cubes.
 
@@ -40,7 +40,7 @@ From the cubes down, the runs are a vanishing fraction of the position, so Yu's 
 | some digit has the wrong frequency | π is simply normal | `simply_normal_dec`, `simply_normal_hex` |
 | some word has the wrong frequency | π is normal | `normal_dec`, `normal_hex` |
 
-Ladder 2 is open: no proof or refutation of any rung is known to us. That describes the literature we know, not how hard a rung is. The first joke was also open until someone attacked it.
+Ladder 2 is open.
 
 The ladders are our guess at the way up, not a map. If you see a better stepping stone, propose it.
 
