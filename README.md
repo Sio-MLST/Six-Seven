@@ -1,18 +1,22 @@
 # Six-Seven
 
-**Joke conjectures about the digits of π, posed in Lean, as stepping stones toward normality.**
+**Harnessing Cunningham's Law through Brandolini's Law: posting absurd conjectures about π in Lean, so the internet expends orders of magnitude more rigor refuting them than it took to invent them.**
+
+## The point
+
+The best way to get a right answer online is to post a wrong one (Cunningham's Law). Refuting nonsense takes far more effort than making it up (Brandolini's Law). So we post precise, absurd claims about the digits of π, each one a Lean statement, and let the compiler and whoever shows up do the refuting. The claims are jokes, but they are chosen to sit just past what is currently provable, and each refutation is a real theorem on the way to the open question of whether π is normal.
 
 The first joke: after some finite prefix, the digits of π read
 
 `6 7 66 77 666 7777 6666 77777777 …`
 
-with one more six each time and twice as many sevens. It is [refuted in Lean](SixSeven/Refutation.lean), in decimal, in hex and in every other base. The ladders below are the next jokes.
+with one more six each time and twice as many sevens. It is [refuted in Lean](SixSeven/Refutation.lean), in decimal, in hex and in every other base. The [ladders](#the-ladders) below are the next jokes: weaker and weaker claims, each waiting to be beaten.
 
 Layout: [`SixSeven/`](SixSeven) has the definitions, the refutation and the ladder statements; [`a7/`](a7) the Sturmian refutation; [`erh/`](erh/ERH) the BBP formula and the hex-digit reductions. This README is the only documentation.
 
 ## How the first joke fell
 
-Write π in base b. If the digits at positions n+1 to n+L are all equal to d, cut π off after position n and repeat d forever. The result is a fraction with denominator (b−1)·bⁿ, within b^(−(n+L)) of π. So a run of length L at position n is a rational approximation of exponent about 1 + L/n.
+A long run of one digit makes π very close to a fraction. Precisely, in base b, if the digits at positions n+1 to n+L are all d, cut π off after position n and repeat d forever. The result is a fraction with denominator (b−1)·bⁿ, within b^(−(n+L)) of π, so a run of length L at position n is a rational approximation of exponent about 1 + L/n. Results that say π is never unusually close to fractions therefore limit how long runs can be.
 
 What is known about approximating π:
 
