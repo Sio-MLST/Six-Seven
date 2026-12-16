@@ -15,10 +15,37 @@ namespace ERH
 
 open ERH.BBP SixSeven
 
-/-- `fract (S n)` visits every non-empty open subinterval of `[0,1]` for arbitrarily large `n`. -/
-def SDense : Prop :=
-  ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧
-    a < Int.fract (S n) ∧ Int.fract (S n) < b
+/-- Exactly what `every_digit_hex` needs: for each digit `d`, `fract (S n)` lands in the
+bucket `(d/16, d/16 + 1/32)` for arbitrarily large `n`. (Not density of `fract (S n)`.) -/
+def HitsEveryBucket : Prop :=
+  ∀ d : ℕ, d < 16 → ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧
+    (d : ℝ) / 16 < Int.fract (S n) ∧ Int.fract (S n) < (d : ℝ) / 16 + 1 / 32
+
+/-- Exactly what `three_digits_hex` needs: for every pair `a, b`, some third bucket is hit
+for arbitrarily large `n`. -/
+def HitsThirdBucket : Prop :=
+  ∀ a b : ℕ, ∀ N : ℕ, ∃ n d : ℕ, N ≤ n ∧ d < 16 ∧ d ≠ a ∧ d ≠ b ∧
+    (d : ℝ) / 16 < Int.fract (S n) ∧ Int.fract (S n) < (d : ℝ) / 16 + 1 / 32
+
+/-- BBP's finite part obeys the shift recurrence `S (n+1) = 16 · S n + c (n+1)`. -/
+lemma S_succ (n : ℕ) : S (n + 1) = 16 * S n + c (n + 1) := by
+  unfold S
+  rw [Finset.sum_range_succ, Finset.mul_sum]
+  simp only [Nat.sub_self, pow_zero, one_mul]
+  congr 1
+  refine Finset.sum_congr rfl fun k hk => ?_
+  have hkn : k ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  rw [show n + 1 - k = (n - k) + 1 by omega, pow_succ]
+  ring
+
+/-- Consequently `fract (S (n+1)) = fract (16 · fract (S n) + c (n+1))`. -/
+lemma fract_S_succ (n : ℕ) :
+    Int.fract (S (n + 1)) = Int.fract (16 * Int.fract (S n) + c (n + 1)) := by
+  rw [S_succ, Int.fract_eq_fract]
+  refine ⟨16 * ⌊S n⌋, ?_⟩
+  have := Int.floor_add_fract (S n)
+  push_cast
+  linarith
 
 lemma digit_succ (n : ℕ) :
     digit 16 (n + 1) = ⌊16 * Int.fract (S n + T n)⌋₊ := by
@@ -56,35 +83,34 @@ lemma digit_eq_of_mem {n d : ℕ} (hn : 31 ≤ n) (hd : d < 16)
   · push_cast
     linarith
 
-/-- Under `SDense`, every hexadecimal digit occurs at arbitrarily late positions. -/
-theorem digit_occurs_late (h : SDense) (d : ℕ) (hd : d < 16) (N : ℕ) :
-    ∃ m : ℕ, N < m ∧ digit 16 m = d := by
-  have hd' : (d : ℝ) + 1 ≤ 16 := by exact_mod_cast hd
-  obtain ⟨n, hn, h1, h2⟩ := h ((d : ℝ) / 16) ((d : ℝ) / 16 + 1 / 32) (by positivity)
-    (by linarith) (by linarith) (max N 31)
-  exact ⟨n + 1, by omega, digit_eq_of_mem (by omega) hd h1 h2⟩
-
-/-- Ladder 2, hex: no digit is missing, given `SDense`. -/
-theorem every_digit_hex_of_SDense (h : SDense) : ¬ MissingDigit 16 := by
+/-- Ladder 2, hex: no digit is missing, given `HitsEveryBucket`. -/
+theorem every_digit_hex_of (h : HitsEveryBucket) : ¬ MissingDigit 16 := by
   rintro ⟨d, hd, N, hN⟩
-  obtain ⟨m, hm, hmd⟩ := digit_occurs_late h d hd N
-  exact hN m hm hmd
+  obtain ⟨n, hn, h1, h2⟩ := h d hd (max N 31)
+  exact hN (n + 1) (by omega) (digit_eq_of_mem (by omega) hd h1 h2)
 
-/-- Ladder 2, hex: more than two digits occur, given `SDense`. -/
-theorem three_digits_hex_of_SDense (h : SDense) : ¬ FewDigits 16 2 := by
+/-- Ladder 2, hex: more than two digits occur, given `HitsThirdBucket`. -/
+theorem three_digits_hex_of (h : HitsThirdBucket) : ¬ FewDigits 16 2 := by
   rintro ⟨A, hA, N, hN⟩
-  have hmem : ∀ d : ℕ, d < 16 → d ∈ A := fun d hd => by
-    obtain ⟨m, hm, hmd⟩ := digit_occurs_late h d hd N
-    exact hmd ▸ hN m hm
-  have : ({0, 1, 2} : Finset ℕ) ⊆ A := by
-    intro x hx
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-    rcases hx with rfl | rfl | rfl <;> exact hmem _ (by norm_num)
-  have := Finset.card_le_card this
+  have hab : ∃ a b : ℕ, A ⊆ {a, b} := by
+    have : A.card = 0 ∨ A.card = 1 ∨ A.card = 2 := by omega
+    rcases this with h0 | h1 | h2
+    · exact ⟨0, 0, by simp [Finset.card_eq_zero.mp h0]⟩
+    · obtain ⟨x, rfl⟩ := Finset.card_eq_one.mp h1
+      exact ⟨x, x, by simp⟩
+    · obtain ⟨x, y, -, rfl⟩ := Finset.card_eq_two.mp h2
+      exact ⟨x, y, subset_refl _⟩
+  obtain ⟨a, b, hAab⟩ := hab
+  obtain ⟨n, d, hn, hd, hda, hdb, h1, h2⟩ := h a b (max N 31)
+  have hdig := digit_eq_of_mem (by omega) hd h1 h2
+  have := hAab (hN (n + 1) (by omega))
+  rw [hdig] at this
   simp at this
   omega
 
 end ERH
 
-#print axioms ERH.every_digit_hex_of_SDense
-#print axioms ERH.three_digits_hex_of_SDense
+#print axioms ERH.every_digit_hex_of
+#print axioms ERH.three_digits_hex_of
+
+#print axioms ERH.fract_S_succ
